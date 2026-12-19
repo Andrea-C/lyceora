@@ -2,7 +2,7 @@
 
 ## Role in the tree
 - Parent chain: hub (`C:/Software/claude-orchestrator/AGENTS.md`)
-- Siblings: supplysquare, voll-ai, digital-workplace-analytics, email-archive-thunderbird, thunderbird-mcp-guard, x-twitter-to-markdown, evridiky-tasks, netatmo-app
+- Siblings: evridigit-business, supplysquare, voll-ai, digital-workplace-analytics, email-archive-thunderbird, thunderbird-mcp-guard, x-twitter-to-markdown, evridiky-tasks, netatmo-app
 - Cross-node rules and the shared kit live in the hub: `C:/Software/claude-orchestrator/AGENTS.md`.
 
 ## What this node is
