@@ -1,0 +1,87 @@
+{
+  "env": {
+    "ORCH_HUB": "C:/Software/claude-orchestrator",
+    "ORCH_NODE": "lyceora",
+    "ORCH_AUTONOMY": "full",
+    "ORCH_AWS_PROFILE": "",
+    "ORCH_AWS_REGION": "",
+    "ORCH_GCP_PROJECT": "",
+    "ORCH_GCP_REGION": "",
+    "ORCH_SESSION_BRIEF": "shared",
+    "ORCH_PROD_MARKERS": "prod",
+    "ORCH_DEFAULT_BRANCHES": "main,master,trunk",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-5-5",
+    "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "1",
+    "PYTHONUTF8": "1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git status*)",
+      "Bash(git log*)",
+      "Bash(git diff*)",
+      "Bash(git show*)",
+      "WebSearch"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Edit(//c/Software/claude-orchestrator/docs/projects/lyceora/**)",
+      "Bash(git * --hard*)",
+      "Bash(git checkout -- *)",
+      "Bash(git clean *)",
+      "Bash(git restore *)",
+      "Bash(git stash drop *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh api *merge*)",
+      "PowerShell(git * --hard*)",
+      "PowerShell(git checkout -- *)",
+      "PowerShell(git clean *)",
+      "PowerShell(git restore *)",
+      "PowerShell(git stash drop *)",
+      "PowerShell(gh pr merge *)",
+      "PowerShell(gh api *merge*)",
+      "Edit(/.claude/settings*.json)",
+      "Edit(/.claude/hooks/**)",
+      "PowerShell(git push --force*)",
+      "PowerShell(git push -f*)",
+      "Bash(git checkout * -- *)",
+      "Bash(git checkout .*)",
+      "Bash(git checkout -f*)",
+      "Bash(git checkout --force*)",
+      "Bash(git switch --discard-changes*)",
+      "Bash(git switch -f*)",
+      "Bash(git -C * clean *)",
+      "Bash(git -C * restore *)",
+      "Bash(git -C * checkout -- *)",
+      "Bash(git stash clear*)",
+      "PowerShell(git checkout * -- *)",
+      "PowerShell(git checkout .*)",
+      "PowerShell(git checkout -f*)",
+      "PowerShell(git checkout --force*)",
+      "PowerShell(git switch --discard-changes*)",
+      "PowerShell(git switch -f*)",
+      "PowerShell(git -C * clean *)",
+      "PowerShell(git -C * restore *)",
+      "PowerShell(git -C * checkout -- *)",
+      "PowerShell(git stash clear*)",
+      "Edit(//c/Software/claude-orchestrator/**)"
+    ],
+    "additionalDirectories": [
+      "C:/Software/claude-orchestrator/docs/projects/lyceora"
+    ]
+  },
+  "enabledPlugins": {
+    "core-kit@evridigit-kit": true
+  },
+  "extraKnownMarketplaces": {
+    "evridigit-kit": {
+      "source": {
+        "source": "directory",
+        "path": "C:/Software/claude-orchestrator"
+      }
+    }
+  },
+  "model": "claude-opus-5-5",
+  "subagentPromptCacheTtl": "1h",
+  "agent": "core-kit:orchestrator"
+}

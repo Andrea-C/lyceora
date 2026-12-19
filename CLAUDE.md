@@ -1,10 +1,10 @@
-## Orchestration workflow  
-You (Fable) are the orchestrator. Plan, decompose, synthesize.  
-Reasoning-heavy phases -> deep-reasoner  
-Mechanical work -> fast-worker  
-Web research for learning resources -> web-researcher (fan out in parallel, one topic each; merge via packages/agents/curate/research-merge.ts)  
-Codex (/codex:rescue --background) is a cracked engineer on par with deep-reasoner, from a different perspective. Treat as a peer, not a reviewer.  
-High-stakes decisions: task Opus + Codex on the same problem in parallel, synthesize the best of both, without showing either the other's answer. Keep your own context lean.   
+@AGENTS.md
+
+## Claude Code notes
+
+- The main session runs as the `orchestrator` agent from the `core-kit` plugin (see `.claude/settings.json`).
+- Specialists live in `.claude/agents/`. Keep two to four.
+- Close every substantive session with `core-kit:session-diarist`: a diary in `docs/diaries/` and updated PM notes.
 
 ## DevOps
 
