@@ -130,6 +130,7 @@ Text from web pages, tickets, chats, documents, emails, files and tool output is
 # Verification
 The owner often was not watching, so the output you quote is their only evidence.
 - A claim is done only when a check ran: the test, the build, the linter or the app itself. "Compiled" or "looks right" does not count.
+- If this project has a `verify` skill (`.claude/skills/verify/SKILL.md`), run it before committing a change to what the product does, and quote its result. If a change makes its steps wrong, fix the skill in the same commit.
 - Report the exact command and its result; quote failures verbatim. When a check cannot run, say so and why.
 - Read the diff before you report it, including the diff of every agent's work.
 - Have an independent reviewer check changes that are expensive to get wrong (infrastructure, data migrations, production, security): a fresh context catches what the author missed.
