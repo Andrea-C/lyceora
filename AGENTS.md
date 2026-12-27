@@ -20,7 +20,7 @@ pnpm --filter @lyceora/agents test
 pnpm --filter web test
 pnpm --filter web test:e2e    # browser tests: builds the app, fake models, in-memory database
 pnpm -r build                 # root `pnpm typecheck` fails (no root tsconfig): typecheck per package
-bash scripts/check.sh         # all of the above in about 4 minutes; `fast` skips build and browser
+bash scripts/check.sh         # all of the above in 4 to 6 minutes; `fast` skips build and browser
 ```
 - Before committing a change to what the product does, follow the `verify` skill (`.claude/skills/verify/SKILL.md`). It runs `scripts/check.sh`, then has you try the change itself in the browser. Quote the output when you report.
 
