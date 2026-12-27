@@ -18,9 +18,11 @@ pnpm dev                      # on a machine without pnpm on PATH: npx --yes pnp
 pnpm --filter @lyceora/taxonomy test
 pnpm --filter @lyceora/agents test
 pnpm --filter web test
+pnpm --filter web test:e2e    # browser tests: builds the app, fake models, in-memory database
 pnpm -r build                 # root `pnpm typecheck` fails (no root tsconfig): typecheck per package
+bash scripts/check.sh         # all of the above in about 4 minutes; `fast` skips build and browser
 ```
-- Run the tests before every commit. Quote the output when you report.
+- Before committing a change to what the product does, follow the `verify` skill (`.claude/skills/verify/SKILL.md`). It runs `scripts/check.sh`, then has you try the change itself in the browser. Quote the output when you report.
 
 ## Cloud context
 No AWS or Google Cloud (cloud commands are denied here). Hosting: Vercel, which builds and deploys `apps/web` on every push to `main`. Database: Neon Postgres, eu-central-1; local development uses the PGlite dev server. Production migrations only with the Neon `DATABASE_URL` exported in that shell alone. Production environment variables live in the Vercel dashboard.

@@ -14,9 +14,13 @@ const PORT = 3100;
  * config's `webServer` is considered ready — see that file for why a fresh DB every run, and why
  * a dedicated port distinct from the shared manual-dev-workflow database.
  *
- * `webServer` starts the real Next dev server with `LYCEORA_FAKE_MODELS=1` (apps/web/src/server/
+ * `webServer` builds the app and serves that production build (what Vercel deploys) with `LYCEORA_FAKE_MODELS=1` (apps/web/src/server/
  * registry.ts is the only file that reads that switch) so the whole recovery-path flow —
  * diagnostic, session, teacher chat — runs deterministically with no provider API keys.
+ *
+ * A production build, not `next dev`: a stale dev cache can answer 404 for routes that exist, pages
+ * compiled on first visit make the run slow, and Next allows only one dev server per folder, so
+ * a developer's own `pnpm dev` would block the run.
  */
 export default defineConfig({
   testDir: "./e2e",
@@ -32,13 +36,21 @@ export default defineConfig({
     trace: "retain-on-failure"
   },
   webServer: {
-    command: `pnpm exec next dev --port ${PORT}`,
+    command: `pnpm exec next build && pnpm exec next start --port ${PORT}`,
     url: `http://localhost:${PORT}/it`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
+    // Never test a server left over from other code: a busy port fails the run instead.
+    reuseExistingServer: false,
+    timeout: 300_000,
     env: {
       LYCEORA_FAKE_MODELS: "1",
+      // Blank keys: if the fake switch ever breaks, a model call fails instead of costing money.
+      ANTHROPIC_API_KEY: "",
+      OPENAI_API_KEY: "",
+      GEMINI_API_KEY: "",
+      OPENROUTER_API_KEY: "",
       DATABASE_URL: `postgres://postgres:postgres@localhost:${E2E_DB_PORT}/postgres`,
+      // Test-only value, so the run needs no .env.local.
+      BETTER_AUTH_SECRET: "e2e-only-not-a-real-secret-0123456789",
       // better-auth validates the request origin against this — must match PORT above, not
       // apps/web/.env.local's 3000 (the manual-dev-workflow port).
       BETTER_AUTH_URL: `http://localhost:${PORT}`
